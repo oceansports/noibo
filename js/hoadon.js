@@ -4,7 +4,7 @@ const DIACHI = ['bán tại showroom Nha Trang, Khánh Hoà','bán tại cửa h
   ...['Sơn Tùng, Đà Nẵng','Minh Chánh, Hồ Chí Minh','Toàn Vũ, Nha Trang','Kim Đô, Phan Thiết','Futa, Nha Trang, Khánh Hoà','Futa, Cam Ranh, Khánh Hoà','Futa BX Miền Đông, Hồ Chí Minh','Futa BX Miền Tây, Hồ Chí Minh','Futa XLHN, Hồ Chí Minh'].map(x => 'nhận hàng tại văn phòng ' + x)];
 const CK = [0,5,7,7.5,8, ...Array.from({length:41}, (_, i) => i + 10)];
 // true: giá trên web đã gồm VAT, thuế chỉ được tách ra. false: cộng thêm thuế vào tổng.
-const GIA_DA_GOM_THUE = false;
+const GIA_DA_GOM_THUE = true;
 const tien = n => Math.round(n).toLocaleString('vi-VN') + ' ₫';
 const chon = ds => ds.map(x => `<option>${esc(x)}</option>`).join('');
 
