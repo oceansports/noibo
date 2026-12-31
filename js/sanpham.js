@@ -1,4 +1,27 @@
+// Phân loại theo từ khoá trong tên hàng; thêm từ khoá vào đây khi cần
+const LOAI = {
+  'Chân nhái': ['chân nhái','chân vịt','gót'],
+  'Kính': ['kính'],
+  'Ống thở': ['ống thở'],
+  'Đồ lặn': ['đồ lặn','áo lặn','quần lặn','wetsuit','rashguard'],
+  'Găng và tất': ['găng tay','bao tay','tất','vớ'],
+  'Chì và đai': ['chì','đai','nịt'],
+  'Phao': ['phao'],
+  'Đèn, dao, đồng hồ': ['đèn','dao','đồng hồ'],
+  'Túi và balo': ['túi','balo']
+};
+// Từ khoá xuất hiện sớm nhất trong tên quyết định loại ("Túi đựng chân nhái" là Túi)
+function loaiCua(p){
+  const ten = ' ' + String(p.Ten).normalize('NFC').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ') + ' ';
+  let kq = 'Khác', som = Infinity;
+  for (const [loai, tu] of Object.entries(LOAI)) for (const t of tu) {
+    const i = ten.indexOf(' ' + t + ' ');
+    if (i >= 0 && i < som) { som = i; kq = loai; }
+  }
+  return kq;
+}
 function veTrangSP(){
+    data.sanPham.forEach(p => p.Loai = loaiCua(p));
     $('loai').innerHTML = '<option value="">Tất cả loại</option>' + [...new Set(data.sanPham.map(p => p.Loai).filter(Boolean))].map(l => `<option>${esc(l)}</option>`).join('');
     const sl = data.sanPham.map(p => Number(p.SoLuong) || 0);
     $('so').innerHTML = [['Mặt hàng', sl.length, ''], ['Sắp hết', sl.filter(n => n > 0 && n <= 3).length, 'vang'], ['Hết hàng', sl.filter(n => n <= 0).length, 'do']]
@@ -6,8 +29,8 @@ function veTrangSP(){
     veSP();
 }
 function veSP(){
-  const q = $('tim').value.toLowerCase(), l = $('loai').value;
-  $('ds').innerHTML = data.sanPham.filter(p => (!l || String(p.Loai) === l) && [p.Ma,p.Ten,p.Hang].join(' ').toLowerCase().includes(q)).map(p => {
+  const q = $('tim').value.toLowerCase(), l = $('loai').value, t = $('ton').value;
+  $('ds').innerHTML = data.sanPham.filter(p => (!l || p.Loai === l) && (!t || (Number(p.SoLuong) > 0) === (t === 'con')) && [p.Ma,p.Ten,p.Hang].join(' ').toLowerCase().includes(q)).map(p => {
     const n = Number(p.SoLuong) || 0;
     return `<tr><td><b>${/^https?:/.test(p.Link) ? `<a href="${esc(p.Link)}" target="_blank" rel="noopener" style="color:var(--nhan)">${esc(p.Ten)}</a>` : esc(p.Ten)}</b><br><small class="mo">${esc([p.Ma, p.Hang].filter(Boolean).join(', '))}${p.MoTa ? '. ' + esc(p.MoTa) : ''}</small></td><td class="cot">${esc(p.Loai)}</td>
     <td class="gia">${p.GiaBan === '' ? 'Chưa có' : Number(p.GiaBan).toLocaleString('vi-VN') + ' ₫'}</td>
@@ -17,3 +40,4 @@ function veSP(){
 $('moi').onclick = tai;
 $('tim').oninput = veSP;
 $('loai').onchange = veSP;
+$('ton').onchange = veSP;
