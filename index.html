@@ -7,10 +7,16 @@
 <title>Ocean Sports - Nội bộ</title>
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
+<style>
+#menu{display:flex;overflow-x:auto;max-width:100%}#menu button{white-space:nowrap}
+.o{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px}
+.dong{display:grid;grid-template-columns:1fr 70px 130px 90px 44px;gap:8px;margin-bottom:8px}.dong *{min-width:0}
+@media(max-width:600px){.dong{grid-template-columns:1fr 1fr 1fr 44px}.dong .sp{grid-column:1/-1}}
+</style>
 </head>
 <body>
 <header><div class="khung"><div class="logo">Ocean Sports<span>Nội bộ</span></div>
-<nav id="menu" hidden><button data-t="sp" aria-pressed="true">Sản phẩm</button><button data-t="dt" aria-pressed="false">Đào tạo</button></nav></div></header>
+<nav id="menu" hidden><button data-t="sp" aria-pressed="true">Sản phẩm</button><button data-t="dt" aria-pressed="false">Đào tạo</button><button data-t="qr" aria-pressed="false">QR thanh toán</button><button data-t="hd" aria-pressed="false">Hoá đơn</button></nav></div></header>
 <main class="khung">
 <div id="dn" class="the"><h2>Đăng nhập nhân viên</h2>
 <input id="ten" placeholder="Họ tên của bạn" aria-label="Họ tên"><input id="ma" type="password" placeholder="Mã nhân viên" aria-label="Mã nhân viên"><button class="chinh" id="vao">Đăng nhập</button></div>
@@ -19,6 +25,8 @@
 <div class="loc" style="flex-wrap:wrap"><input id="tim" placeholder="Tìm tên sản phẩm" style="min-width:200px" aria-label="Tìm sản phẩm"><select id="loai" aria-label="Loại"></select><select id="ton" aria-label="Tồn kho"><option value="">Tất cả tồn kho</option><option value="con">Còn hàng</option><option value="het">Hết hàng</option></select><button id="moi">Tải lại</button></div>
 <div class="the bang"><table><thead><tr><th>Sản phẩm</th><th class="cot">Loại</th><th>Giá bán</th><th>Tồn kho</th></tr></thead><tbody id="ds"></tbody></table></div></section>
 <section id="dt" hidden></section>
+<section id="qr" hidden></section>
+<section id="hd" hidden></section>
 </main>
 <button id="bong" class="chinh" aria-label="Hỏi chủ shop" aria-expanded="false" hidden><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 5h16v11H10l-6 4z"/></svg></button>
 <div id="hop" role="dialog" aria-label="Hỏi chủ shop" hidden><div class="dauchat">Hỏi chủ shop<small>Trợ lý AI, việc quan trọng hỏi lại quản lý</small></div>
@@ -30,5 +38,7 @@
 <script src="js/sanpham.js"></script>
 <script src="js/daotao.js"></script>
 <script src="js/chat.js"></script>
+<script src="js/qr.js"></script>
+<script src="js/hoadon.js"></script>
 </body>
 </html>
