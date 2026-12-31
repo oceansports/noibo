@@ -14,7 +14,7 @@ async function gui(){
   try{
     if (!API_URL) throw new Error('Chat AI cần kết nối Apps Script trước.');
     const d = await goi({viec:'chat', tinNhan:lichSu});
-    o.textContent = d.traLoi; lichSu.push({role:'assistant', content:d.traLoi});
+    o.innerHTML = dinhDang(d.traLoi); $('chat').scrollTop = o.offsetTop - $('chat').offsetTop; lichSu.push({role:'assistant', content:d.traLoi});
   }catch(e){ o.textContent = e.message; lichSu.pop(); }
   $('gui').disabled = false;
 }
@@ -23,3 +23,11 @@ $('bong').onclick = () => hop($('hop').hidden);
 document.onkeydown = e => { if (e.key === 'Escape') hop(false); };
 $('gui').onclick = gui;
 $('hoi').onkeydown = e => { if (e.key === 'Enter' && !e.isComposing) gui(); };
+
+// Đổi ký hiệu markdown thành chữ đậm, trích dẫn (luôn esc trước để an toàn)
+function dinhDang(t){
+  return esc(t)
+    .replace(/\*\*(.+?)\*\*/g, '<b>$1</b>')
+    .replace(/^#{1,6} +(.*)$/gm, '<b>$1</b>')
+    .replace(/^&gt; ?(.*)$/gm, '<i>$1</i>');
+}
