@@ -16,7 +16,7 @@
 </head>
 <body>
 <header><div class="khung"><div class="logo">Ocean Sports<span>Nội bộ</span></div>
-<nav id="menu" hidden><button data-t="sp" aria-pressed="true">Sản phẩm</button><button data-t="dt" aria-pressed="false">Đào tạo</button><button data-t="qr" aria-pressed="false">QR thanh toán</button><button data-t="hd" aria-pressed="false">Hoá đơn</button></nav></div></header>
+<nav id="menu" hidden><button data-t="sp" aria-pressed="true">Sản phẩm</button><button data-t="dt" aria-pressed="false">Đào tạo</button><button data-t="qr" aria-pressed="false">QR thanh toán</button><button data-t="hd" aria-pressed="false">Hoá đơn</button><button data-t="don" aria-pressed="false">Đơn hàng</button></nav></div></header>
 <main class="khung">
 <div id="dn" class="the"><h2>Đăng nhập nhân viên</h2>
 <input id="ten" placeholder="Họ tên của bạn" aria-label="Họ tên"><input id="ma" type="password" placeholder="Mã nhân viên" aria-label="Mã nhân viên"><button class="chinh" id="vao">Đăng nhập</button></div>
@@ -27,6 +27,7 @@
 <section id="dt" hidden></section>
 <section id="qr" hidden></section>
 <section id="hd" hidden></section>
+<section id="don" hidden></section>
 </main>
 <button id="bong" class="chinh" aria-label="Hỏi chủ shop" aria-expanded="false" hidden><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 5h16v11H10l-6 4z"/></svg></button>
 <div id="hop" role="dialog" aria-label="Hỏi chủ shop" hidden><div class="dauchat">Hỏi chủ shop<small>Trợ lý AI, việc quan trọng hỏi lại quản lý</small></div>
@@ -40,5 +41,6 @@
 <script src="js/chat.js"></script>
 <script src="js/qr.js"></script>
 <script src="js/hoadon.js"></script>
+<script src="js/donhang.js"></script>
 </body>
 </html>

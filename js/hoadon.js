@@ -12,6 +12,8 @@ $('hd').innerHTML = `<h2>Hoá đơn nháp</h2>
 <div class="the o"><input id="h_sdt" inputmode="tel" placeholder="Số điện thoại"><input id="h_ten" placeholder="Người mua">
 <input id="h_dc" list="dsdc" placeholder="Địa chỉ"><input id="h_dv" placeholder="Đơn vị"><input id="h_mst" placeholder="Mã số thuế">
 <select id="h_vc" aria-label="Vận chuyển">${chon(VANCHUYEN)}</select>
+<select id="h_kenh" aria-label="Kênh bán">${chon(['Tại shop','Website','Shopee','Lazada'])}</select>
+<input id="h_label" placeholder="Mã đơn trên label"><select id="h_kho" aria-label="Trừ kho">${chon(['Nha Trang','Quy Nhơn'])}</select>
 <label style="border:0;padding:0;margin:0">Mã đơn <select id="h_ma">${chon(['NT-','QN-','PQ-','HCM-','HN-'])}</select></label></div>
 <datalist id="dsdc">${chon(DIACHI)}</datalist><datalist id="dssp"></datalist>
 <div class="the"><div id="dong"></div><button id="themdong">+ Thêm sản phẩm</button><p style="text-align:right">Thuế GTGT <select id="h_thue">${[0,5,8,10].map(x => `<option value="${x}"${x === 0 ? ' selected' : ''}>${x}%</option>`).join('')}</select></p><h3 id="tong" style="text-align:right"></h3></div>
@@ -58,10 +60,10 @@ $('guihd').onclick = async () => {
   $('guihd').disabled = true; o.textContent = 'Đang gửi…';
   try{
     const khach = {};
-    ['sdt','ten','dc','dv','mst','vc','ma','thue'].forEach(k => khach[k] = $('h_' + k).value.trim());
+    ['sdt','ten','dc','dv','mst','vc','ma','thue','kenh','label','kho'].forEach(k => khach[k] = $('h_' + k).value.trim());
     const r = await goi({viec:'hoadon', khach, dong, gomThue: GIA_DA_GOM_THUE});
     o.textContent = `Đã tạo tab "${r.tab}". Thuế GTGT: ${r.thue}. Tổng thanh toán: ${r.tong}.`;
-    $('dong').innerHTML = ''; themDong(); tinh();
+    $('h_label').value = ''; $('dong').innerHTML = ''; themDong(); tinh();
   }catch(e){ o.textContent = e.message + ' Kiểm tra file invoice trước khi gửi lại.'; }
   $('guihd').disabled = false;
 };
