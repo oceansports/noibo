@@ -30,7 +30,7 @@ function veTrangSP(){
 }
 function veSP(){
   const q = $('tim').value.toLowerCase(), l = $('loai').value, t = $('ton').value;
-  $('ds').innerHTML = data.sanPham.filter(p => (!l || p.Loai === l) && (!t || (Number(p.SoLuong) > 0) === (t === 'con')) && [p.Ma,p.Ten,p.Hang].join(' ').toLowerCase().includes(q)).map(p => {
+  $('ds').innerHTML = data.sanPham.filter(p => (!l || p.Loai === l) && (t !== 'con' && t !== 'het' || (Number(p.SoLuong) > 0) === (t === 'con')) && [p.Ma,p.Ten,p.Hang].join(' ').toLowerCase().includes(q)).sort(theoTon).map(p => {
     const n = Number(p.SoLuong) || 0;
     return `<tr><td><b>${/^https?:/.test(p.Link) ? `<a href="${esc(p.Link)}" target="_blank" rel="noopener" style="color:var(--nhan)">${esc(p.Ten)}</a>` : esc(p.Ten)}</b><br><small class="mo">${esc([p.Ma, p.Hang].filter(Boolean).join(', '))}${p.MoTa ? '. ' + esc(p.MoTa) : ''}</small></td><td class="cot">${esc(p.Loai)}</td>
     <td class="gia">${p.GiaBan === '' ? 'Chưa có' : Number(p.GiaBan).toLocaleString('vi-VN') + ' ₫'}</td>
@@ -41,3 +41,11 @@ $('moi').onclick = tai;
 $('tim').oninput = veSP;
 $('loai').onchange = veSP;
 $('ton').onchange = veSP;
+
+// Thêm 2 lựa chọn sắp xếp vào ô tồn kho (tính theo tổng Nha Trang + Quy Nhơn)
+$('ton').insertAdjacentHTML('beforeend', '<option value="tang">Tồn: ít đến nhiều</option><option value="giam">Tồn: nhiều đến ít</option>');
+function theoTon(a, b){
+  const kieu = $('ton').value;
+  const chieu = kieu === 'tang' ? 1 : kieu === 'giam' ? -1 : 0;
+  return chieu * ((Number(a.SoLuong) || 0) - (Number(b.SoLuong) || 0));
+}
