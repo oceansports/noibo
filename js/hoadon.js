@@ -48,6 +48,7 @@ function tinh(){
   <table style="font-size:13px"><tr>${['STT','Sản phẩm','SL','Đơn giá','CK','Thành tiền'].map(x => `<td ${o}><b>${x}</b></td>`).join('')}</tr>
   ${layDong().map((x, i) => `<tr><td ${o}>${i + 1}</td><td ${o}>${esc(x.ten)}</td><td ${o}>${x.sl}</td><td ${o} align="right">${tien(x.gia)}</td><td ${o}>${x.ck}%</td><td ${o} align="right">${tien(x.sl * x.gia * (1 - x.ck / 100))}</td></tr>`).join('')}
   ${cuoi('Dịch vụ vận chuyển', v('h_vc'))}${cuoi(`Thuế GTGT (${r}%)${r === 0 ? ', đã gồm trong giá' : ''}`, tien(thue))}${cuoi('<b>Tổng tiền thanh toán</b>', '<b>' + tien(GIA_DA_GOM_THUE ? t : t + thue) + '</b>')}</table>
+  <div style="border:1px solid #333;padding:8px;margin-top:10px"><b><u>Thông tin thêm</u>:</b>${['Shopee','Lazada'].includes($('h_kenh').value) && v('h_label') ? `<br>Mã đơn ${v('h_kenh')}: ${v('h_label')}` : ''}</div>
   <p style="text-align:center;font-size:12px">Công ty TNHH Ocean Sports VN, 71 Bùi Thị Xuân, Quy Nhơn, Bình Định<br>Chi nhánh Nha Trang, 39 Mạc Đĩnh Chi, Nha Trang, Khánh Hoà</p>`;
 }
 
@@ -55,7 +56,8 @@ $('hd').oninput = tinh;
 $('themdong').onclick = themDong;
 $('guihd').onclick = async () => {
   const dong = layDong(), o = $('h_kq');
-  if (!dong.length || dong.some(x => !(x.sl > 0) || !(x.gia > 0))) return o.textContent = 'Kiểm tra lại: mỗi dòng cần sản phẩm, số lượng và đơn giá.';
+  const trongGia = [...$('dong').children].some(d => d.querySelector('.sp').value.trim() && d.querySelector('.gia').value === '');
+  if (trongGia || !dong.length || dong.some(x => !(x.sl > 0) || !(x.gia >= 0))) return o.textContent = 'Kiểm tra lại: mỗi dòng cần sản phẩm, số lượng và đơn giá.';
   if (!API_URL) return o.textContent = 'Chưa kết nối Apps Script.';
   $('guihd').disabled = true; o.textContent = 'Đang gửi…';
   try{
