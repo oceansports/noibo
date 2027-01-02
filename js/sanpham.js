@@ -29,11 +29,14 @@ function veTrangSP(){
     veSP();
 }
 function veSP(){
+  const ql = !!data.quanLy;
+  document.querySelector('[data-t=tt]').hidden = !ql;
+  document.querySelector('#sp thead tr').innerHTML = `<th>Sản phẩm</th><th class="cot">Loại</th>${ql ? '<th>Giá nhập</th>' : ''}<th>Giá bán</th>${ql ? '<th>Biên lợi nhuận</th>' : ''}<th>Tồn kho</th>`;
   const q = $('tim').value.toLowerCase(), l = $('loai').value, t = $('ton').value;
   $('ds').innerHTML = data.sanPham.filter(p => (!l || p.Loai === l) && (t !== 'con' && t !== 'het' || (Number(p.SoLuong) > 0) === (t === 'con')) && [p.Ma,p.Ten,p.Hang].join(' ').toLowerCase().includes(q)).sort(theoTon).map(p => {
     const n = Number(p.SoLuong) || 0;
     return `<tr><td><b>${/^https?:/.test(p.Link) ? `<a href="${esc(p.Link)}" target="_blank" rel="noopener" style="color:var(--nhan)">${esc(p.Ten)}</a>` : esc(p.Ten)}</b><br><small class="mo">${esc([p.Ma, p.Hang].filter(Boolean).join(', '))}${p.MoTa ? '. ' + esc(p.MoTa) : ''}</small></td><td class="cot">${esc(p.Loai)}</td>
-    <td class="gia">${p.GiaBan === '' ? 'Chưa có' : Number(p.GiaBan).toLocaleString('vi-VN') + ' ₫'}</td>
+    ${ql ? `<td>${p.GiaNhap ? Number(p.GiaNhap).toLocaleString('vi-VN') + ' ₫' : '—'}</td>` : ''}<td class="gia">${p.GiaBan === '' ? 'Chưa có' : Number(p.GiaBan).toLocaleString('vi-VN') + ' ₫'}</td>${ql ? oLai(p) : ''}
     <td><span class="nhan ${n <= 0 ? 'do' : n <= 3 ? 'vang' : 'xanh'}">${n <= 0 ? 'Hết hàng' : 'Còn ' + n}</span><br><small class="mo">Nha Trang ${Number(p.NhaTrang) || 0}, Quy Nhơn ${Number(p.QuyNhon) || 0}</small></td></tr>`;
   }).join('') || '<tr><td colspan="4">Không tìm thấy sản phẩm.</td></tr>';
 }
@@ -48,4 +51,13 @@ function theoTon(a, b){
   const kieu = $('ton').value;
   const chieu = kieu === 'tang' ? 1 : kieu === 'giam' ? -1 : 0;
   return chieu * ((Number(a.SoLuong) || 0) - (Number(b.SoLuong) || 0));
+}
+
+// Biên = (giá bán - giá nhập) / giá bán; lời càng nhiều màu xanh càng đậm, lỗ màu đỏ
+function oLai(p){
+  const ban = Number(p.GiaBan), nhap = Number(p.GiaNhap);
+  if (!ban || !nhap) return '<td>—</td>';
+  const m = (ban - nhap) / ban * 100;
+  const mau = m < 0 ? 'rgba(180,35,24,.45)' : `rgba(21,135,75,${(0.1 + Math.min(m, 60) / 60 * 0.65).toFixed(2)})`;
+  return `<td style="background:${mau};font-weight:700">${m.toFixed(1)}%</td>`;
 }
